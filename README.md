@@ -98,7 +98,7 @@ Phineas_Ferb_Cheats_Pack/
 
 ### Credits
 
-- **Alberto Saenz ([@asaenzm1327-svg](https://github.com/asaenzm1327-svg))** — reverse engineering, patch design and pack authoring.
+- **AM SA ([@asaenzm1327-svg](https://github.com/asaenzm1327-svg))** — reverse engineering, patch design and pack authoring.
 - **Capstone Engine** and **PPSSPP** projects for their open-source tools.
 - The PSP/PPSSPP homebrew community for documenting the CWCheat format and the `sceDisplay` NIDs.
 
@@ -200,7 +200,7 @@ Phineas_Ferb_Cheats_Pack/
 
 ### Créditos
 
-- **Alberto Saenz ([@asaenzm1327-svg](https://github.com/asaenzm1327-svg))** — ingeniería inversa, diseño del parche y autoría del pack.
+- **AM SA ([@asaenzm1327-svg](https://github.com/asaenzm1327-svg))** — ingeniería inversa, diseño del parche y autoría del pack.
 - Proyectos **Capstone Engine** y **PPSSPP** por sus herramientas de código abierto.
 - Comunidad homebrew de PSP/PPSSPP por documentar el formato CWCheat y los NIDs de `sceDisplay`.
 
