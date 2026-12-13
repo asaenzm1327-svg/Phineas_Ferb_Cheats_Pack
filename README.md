@@ -52,7 +52,7 @@ The blocks also align the auxiliary `0.05f` and `20.0f` data constants used by o
 
 | Code | What it does | Notes |
 |---|---|---|
-| **1 Hit Kill** | Skips the four damage checks so enemies die in one hit. | Turn it **off** in the level with bees: let the honeycomb kill the first enemy, then activate it. |
+| **1 Hit Kill [Turn Off In Bees Level]** | Skips the four damage checks so enemies die in one hit. | Turn it **off** in the level with bees: let the honeycomb kill the first enemy, then activate it. |
 | **1 Hit Kill [De-Activate]** | Writes the original instructions back. | Use it to restore normal damage without restarting. Do not enable it together with `1 Hit Kill`. |
 | **Invulnerable** | Makes the player ignore damage. | Two branch patches. |
 | **Jump In Mid-Air (Except Some Levels)** | Allows a second jump in the air. | Some scripted levels force the jump state and ignore the code. |
@@ -181,8 +181,8 @@ Phineas_Ferb_Cheats_Pack/
 ### Critical notes
 
 - **Enable only one FPS block at a time.** Enabling both will produce incorrect timing.
-- Do **not** enable `1 Hit Kill` and `1 Hit Kill [De-Activate]` together. Use the de-activate block only to restore normal damage after disabling the kill code.
-- In the level with bees, keep `1 Hit Kill` disabled until the honeycomb has killed the first enemy.
+- Do **not** enable `1 Hit Kill [Turn Off In Bees Level]` and `1 Hit Kill [De-Activate]` together. Use the de-activate block only to restore normal damage after disabling the kill code.
+- In the level with bees, keep the kill code disabled until the honeycomb has killed the first enemy.
 - Because the English and Spanish INIs share the same file name per region, keep only **one** of them in the `Cheats` folder at a time (they overwrite each other).
 - The codes target the versions listed above (EUR `UCES-01564` v1.00, USA `NPUG-98775` v1.01). Other regions or revisions may have different addresses.
 - 60 FPS doubles the rendering workload. If your device cannot sustain it, use the 30 FPS block.
@@ -261,7 +261,7 @@ Los bloques también alinean las constantes de datos auxiliares `0.05f` y `20.0f
 
 | Código | Qué hace | Notas |
 |---|---|---|
-| **Matar de un Golpe** | Omite las cuatro comprobaciones de daño para que los enemigos mueran de un golpe. | Desactívalo en el nivel de las abejas: deja que el panal mate al primer enemigo y luego actívalo. |
+| **Matar de un Golpe [Desactivar en Nivel de Abejas]** | Omite las cuatro comprobaciones de daño para que los enemigos mueran de un golpe. | Desactívalo en el nivel de las abejas: deja que el panal mate al primer enemigo y luego actívalo. |
 | **Matar de un Golpe [Desactivar]** | Vuelve a escribir las instrucciones originales. | Úsalo para restaurar el daño normal sin reiniciar. No lo actives junto con `Matar de un Golpe`. |
 | **Invulnerable** | Hace que el jugador ignore el daño. | Dos parches de salto condicional. |
 | **Saltar en el Aire (Excepto Algunos Niveles)** | Permite un segundo salto en el aire. | Algunos niveles con scripts fuerzan el estado de salto e ignoran el código. |
@@ -390,8 +390,8 @@ Phineas_Ferb_Cheats_Pack/
 ### Notas importantes
 
 - **Activa solo un bloque de FPS a la vez.** Activar ambos produce un ritmo de frames incorrecto.
-- **No** actives `Matar de un Golpe` y `Matar de un Golpe [Desactivar]` a la vez. Usa el bloque de desactivar solo para restaurar el daño normal después de desactivar el código de matar.
-- En el nivel de las abejas, mantén `Matar de un Golpe` desactivado hasta que el panal haya matado al primer enemigo.
+- **No** actives `Matar de un Golpe [Desactivar en Nivel de Abejas]` y `Matar de un Golpe [Desactivar]` a la vez. Usa el bloque de desactivar solo para restaurar el daño normal después de desactivar el código de matar.
+- En el nivel de las abejas, mantén el código de matar desactivado hasta que el panal haya matado al primer enemigo.
 - Como los INI en inglés y español comparten el mismo nombre de archivo por región, mantén solo **uno** de ellos en la carpeta `Cheats` a la vez (se sobrescriben entre sí).
 - Los códigos están hechos para las versiones indicadas arriba (EUR `UCES-01564` v1.00, USA `NPUG-98775` v1.01). Otras regiones o revisiones pueden tener direcciones distintas.
 - 60 FPS duplica la carga de renderizado. Si tu dispositivo no lo sostiene, usa el bloque de 30 FPS.
