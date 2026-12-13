@@ -199,7 +199,7 @@ Phineas_Ferb_Cheats_Pack/
 ### Credits
 
 - **AM SA ([@asaenzm1327-svg](https://github.com/asaenzm1327-svg))** — reverse engineering of the FPS patch, USA porting and verification of the gameplay codes, Spanish/English label versions and pack authoring.
-- **CWCheat Database Plus** (Saramagrean and contributors, mirrored by `skyksit/ppsspp-cheat`) — original EUR gameplay code set that served as the reference for the extras.
+- **CWCheat Database Plus** ([Saramagrean/CWCheat-Database-Plus-](https://github.com/Saramagrean/CWCheat-Database-Plus-), also mirrored by [skyksit/ppsspp-cheat](https://github.com/skyksit/ppsspp-cheat)) — original EUR gameplay code set that served as the reference for the extras.
 - **Capstone Engine** and **PPSSPP** projects for their open-source tools.
 - The PSP/PPSSPP homebrew community for documenting the CWCheat format and the `sceDisplay` NIDs.
 
@@ -408,7 +408,7 @@ Phineas_Ferb_Cheats_Pack/
 ### Créditos
 
 - **AM SA ([@asaenzm1327-svg](https://github.com/asaenzm1327-svg))** — ingeniería inversa del parche de FPS, port a USA y verificación de los códigos de jugabilidad, versiones de etiquetas en español/inglés y autoría del pack.
-- **CWCheat Database Plus** (Saramagrean y colaboradores, espejo de `skyksit/ppsspp-cheat`) — conjunto original de códigos de jugabilidad EUR que sirvió de referencia para los extras.
+- **CWCheat Database Plus** ([Saramagrean/CWCheat-Database-Plus-](https://github.com/Saramagrean/CWCheat-Database-Plus-), también espejado en [skyksit/ppsspp-cheat](https://github.com/skyksit/ppsspp-cheat)) — conjunto original de códigos de jugabilidad EUR que sirvió de referencia para los extras.
 - Proyectos **Capstone Engine** y **PPSSPP** por sus herramientas de código abierto.
 - Comunidad homebrew de PSP/PPSSPP por documentar el formato CWCheat y los NIDs de `sceDisplay`.
 
