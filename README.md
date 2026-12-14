@@ -1,10 +1,10 @@
-# Phineas and Ferb: Across the 2nd Dimension — CWCheat Pack (30/60 FPS + Gameplay, EUR + USA)
+# Phineas and Ferb: Across the 2nd Dimension — CWCheat Pack (20/30/60 FPS + Gameplay, EUR + USA)
 
 CWCheat pack for **Disney Phineas and Ferb: Across the 2nd Dimension** (PSP), for use with PPSSPP.
 
 It contains two kinds of codes, for both regional builds:
 
-- **30 FPS / 60 FPS** — raises the frame rate from the native **20 FPS** while keeping normal game speed (1x).
+- **20 FPS (default) / 30 FPS / 60 FPS** — raises the frame rate from the native **20 FPS** while keeping normal game speed (1x), and can restore the original 20 FPS at any time.
 - **Gameplay extras** — 1 Hit Kill, Invulnerable, Jump In Mid-Air, Max Tickets, Unlimited Ammo, Max Component and Play With Zero Coins.
 
 Two regional builds are covered:
@@ -25,7 +25,7 @@ Each region has an **English** and a **Spanish** label version (same codes, tran
 | EUR | `UCES-01564` | v1.00 | `PF_English/UCES01564.ini` | `PF_Spanish/UCES01564.ini` |
 | USA | `NPUG-98775` | v1.01 (PSN) | `PF_English/NPUG98775.ini` | `PF_Spanish/NPUG98775.ini` |
 
-Every INI contains the same two FPS blocks (`30 FPS` / `60 FPS`) plus the same set of gameplay codes. Only the addresses change between regions; only the cheat names change between languages.
+Every INI contains the same three FPS blocks (`20 FPS [Default]` / `30 FPS` / `60 FPS`) plus the same set of gameplay codes. Only the addresses change between regions; only the cheat names change between languages.
 
 ### Language versions
 
@@ -43,10 +43,13 @@ The patch changes the stored timestep:
 
 - **30 FPS block:** timestep = `1/30 s` (`0x3D088889`) -> 2 vblanks -> 30 FPS
 - **60 FPS block:** timestep = `1/60 s` (`0x3C888889`) -> 1 vblank -> 60 FPS
+- **20 FPS [Default] block:** writes the original `0.05 s` timestep (`0x3D4CCCCD`) and the original instruction words back -> 3 vblanks -> 20 FPS
 
 Because the simulation advances by the same timestep that controls the vblank wait, `timestep x FPS` stays equal to 1 and the game keeps its original speed.
 
 The blocks also align the auxiliary `0.05f` and `20.0f` data constants used by other engine subsystems (same values: `1/30` / `1/60`, and `30.0f` / `60.0f`). The USA data constants were mapped to the EUR set with byte-exact context matching of the surrounding data, so both regions patch the same logical constants.
+
+**About the 20 FPS block:** in PPSSPP, disabling a cheat does **not** undo the values it already wrote to memory. If you used 30 FPS or 60 FPS and want to go back to the native 20 FPS, enable `20 FPS [Default]`: it rewrites the original data constants and the exact original instructions at every patched address. Do not enable it together with the 30 FPS or 60 FPS block.
 
 ### Gameplay codes
 
@@ -87,43 +90,49 @@ The `1 Hit Kill [De-Activate]` block writes the original words back at the same 
 
 #### EUR — `UCES01564.ini` (timestep setters)
 
-| CW address | 30 FPS value | 60 FPS value |
-|---|---|---|
-| `0x20027B20` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027B24` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027B28` | `0x34848889` | `0x34848889` |
-| `0x20027B34` | `0x34848889` | `0x34848889` |
-| `0x20027B70` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027B74` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027B78` | `0x34848889` | `0x34848889` |
-| `0x20027B84` | `0x34848889` | `0x34848889` |
-| `0x20027BC0` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027BC4` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027BC8` | `0x34848889` | `0x34848889` |
-| `0x20027BD4` | `0x34848889` | `0x34848889` |
+| CW address | 20 FPS (default) | 30 FPS value | 60 FPS value |
+|---|---|---|---|
+| `0x20027B20` | `0x3C043D08` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027B24` | `0x3C043D23` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027B28` | `0x3484D70A` | `0x34848889` | `0x34848889` |
+| `0x20027B34` | `0x34848889` | `0x34848889` | `0x34848889` |
+| `0x20027B70` | `0x3C043C88` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027B74` | `0x3C043CA3` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027B78` | `0x3484D70A` | `0x34848889` | `0x34848889` |
+| `0x20027B84` | `0x34848889` | `0x34848889` | `0x34848889` |
+| `0x20027BC0` | `0x3C043D4C` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027BC4` | `0x3C043D75` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027BC8` | `0x3484C28F` | `0x34848889` | `0x34848889` |
+| `0x20027BD4` | `0x3484CCCD` | `0x34848889` | `0x34848889` |
+
+The `20 FPS (default)` column contains the exact original instruction words read from the EUR EBOOT.BIN.
 
 #### USA — `NPUG98775.ini` (timestep setters)
 
-| CW address | 30 FPS value | 60 FPS value |
-|---|---|---|
-| `0x20027EC8` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027ECC` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027ED0` | `0x34848889` | `0x34848889` |
-| `0x20027EDC` | `0x34848889` | `0x34848889` |
-| `0x20027F18` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027F1C` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027F20` | `0x34848889` | `0x34848889` |
-| `0x20027F2C` | `0x34848889` | `0x34848889` |
-| `0x20027F68` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027F6C` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027F70` | `0x34848889` | `0x34848889` |
-| `0x20027F7C` | `0x34848889` | `0x34848889` |
+| CW address | 20 FPS (default) | 30 FPS value | 60 FPS value |
+|---|---|---|---|
+| `0x20027EC8` | `0x3C043D08` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027ECC` | `0x3C043D23` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027ED0` | `0x3484D70A` | `0x34848889` | `0x34848889` |
+| `0x20027EDC` | `0x34848889` | `0x34848889` | `0x34848889` |
+| `0x20027F18` | `0x3C043C88` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027F1C` | `0x3C043CA3` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027F20` | `0x3484D70A` | `0x34848889` | `0x34848889` |
+| `0x20027F2C` | `0x34848889` | `0x34848889` | `0x34848889` |
+| `0x20027F68` | `0x3C043D4C` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027F6C` | `0x3C043D75` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027F70` | `0x3484C28F` | `0x34848889` | `0x34848889` |
+| `0x20027F7C` | `0x3484CCCD` | `0x34848889` | `0x34848889` |
+
+The `20 FPS (default)` column contains the exact original instruction words read from the USA EBOOT.BIN.
 
 For reference, the injected code values are MIPS instructions that materialize the new timestep:
 
 - `0x3C043D08` = `lui $a0, 0x3D08`
 - `0x3C043C88` = `lui $a0, 0x3C88`
 - `0x34848889` = `ori $a0, $a0, 0x8889`
+
+The `20 FPS [Default]` block writes the exact original words back (`0x3C043D08`, `0x3C043D23`, `0x3484D70A`, `0x34848889`, `0x3C043C88`, `0x3C043CA3`, `0x3484D70A`, `0x34848889`, `0x3C043D4C`, `0x3C043D75`, `0x3484C28F`, `0x3484CCCD`) plus the original data constants `0x3D4CCCCD` (`0.05f`) and `0x41A00000` (`20.0f`).
 
 ### How it was done
 
@@ -147,7 +156,7 @@ For reference, the injected code values are MIPS instructions that materialize t
    | USA | `0x23F00` | `1/60` | `0.02` |
    | USA | `0x23F50` | `0.05` | `0.06` |
 
-6. Generated CWCheat writes for both branches of all three setters, so the timestep is the target value regardless of which setter/branch the game uses. Every original instruction word was verified against the ELF before generating the patch.
+6. Generated CWCheat writes for both branches of all three setters, so the timestep is the target value regardless of which setter/branch the game uses. Every original instruction word was verified against the ELF before generating the patch, and those verified originals are reused to build the `20 FPS [Default]` restore block (together with the original `0.05f` / `20.0f` data constants).
 7. Aligned the auxiliary `0.05f` and `20.0f` data constants used by other engine subsystems with the new frame rate. The USA data constants were mapped to the EUR set with byte-exact context matching of the surrounding data, so both regions patch the same logical constants.
 8. For the gameplay extras, the EUR set from **CWCheat Database Plus** was taken as the reference. Each EUR site was re-verified against the EUR ELF (the original instruction word at every address matches), and each site was then located in the USA ELF by searching for the **byte-exact surrounding instruction window**, not by applying a fixed offset. Two identical clamp routines exist in both ELFs; the correct USA copy was chosen by the longest identical surrounding window (27 words before / 19 after) and by preserving the unique `0x2DC` distance to the Max Tickets routine. Every original word in the USA set was verified against `NPUG98775_EBOOT.BIN` before writing the INI.
 9. Split the final codes into English and Spanish label versions, following the organization of the other cheat packs in this account.
@@ -176,11 +185,12 @@ Phineas_Ferb_Cheats_Pack/
    - EUR, Spanish labels: `PF_Spanish/UCES01564.ini`
    - USA, English labels: `PF_English/NPUG98775.ini`
    - USA, Spanish labels: `PF_Spanish/NPUG98775.ini`
-5. Start the game, pause it, open the **Cheats** menu and enable **either** `30 FPS` **or** `60 FPS`, then enable any gameplay codes you want.
+5. Start the game, pause it, open the **Cheats** menu and enable **one** of the FPS blocks: `20 FPS [Default]`, `30 FPS` or `60 FPS` (only one at a time), then enable any gameplay codes you want.
 
 ### Critical notes
 
-- **Enable only one FPS block at a time.** Enabling both will produce incorrect timing.
+- **Enable only one FPS block at a time.** Enabling more than one produces incorrect timing. `20 FPS [Default]` is not a neutral placeholder: it writes the original values back, so use it alone when returning to native speed.
+- **Disabling a cheat does not undo it.** PPSSPP only stops applying the code; values already written stay in memory. To go back to 20 FPS after using 30/60 FPS, enable `20 FPS [Default]`, not just turn the other block off.
 - Do **not** enable `1 Hit Kill [Turn Off In Bees Level]` and `1 Hit Kill [De-Activate]` together. Use the de-activate block only to restore normal damage after disabling the kill code.
 - In the level with bees, keep the kill code disabled until the honeycomb has killed the first enemy.
 - Because the English and Spanish INIs share the same file name per region, keep only **one** of them in the `Cheats` folder at a time (they overwrite each other).
@@ -217,7 +227,7 @@ Pack CWCheat para **Disney Phineas y Ferb: Across the 2nd Dimension** (PSP), par
 
 Contiene dos tipos de códigos, para las dos versiones regionales:
 
-- **30 FPS / 60 FPS** — sube la tasa de frames desde los **20 FPS** nativos manteniendo la velocidad normal del juego (1x).
+- **20 FPS (predeterminado) / 30 FPS / 60 FPS** — sube la tasa de frames desde los **20 FPS** nativos manteniendo la velocidad normal del juego (1x), y permite restaurar los 20 FPS originales en cualquier momento.
 - **Extras de jugabilidad** — Matar de un Golpe, Invulnerable, Saltar en el Aire, Tickets al Máximo, Munición Ilimitada, Componente al Máximo y Jugar con Monedas en Cero.
 
 Se cubren dos versiones regionales:
@@ -234,7 +244,7 @@ Cada región tiene una versión de etiquetas en **inglés** y otra en **español
 | EUR | `UCES-01564` | v1.00 | `PF_English/UCES01564.ini` | `PF_Spanish/UCES01564.ini` |
 | USA | `NPUG-98775` | v1.01 (PSN) | `PF_English/NPUG98775.ini` | `PF_Spanish/NPUG98775.ini` |
 
-Todos los INI contienen los mismos dos bloques de FPS (`30 FPS` / `60 FPS`) y el mismo conjunto de códigos de jugabilidad. Solo cambian las direcciones entre regiones; solo cambian los nombres de los trucos entre idiomas.
+Todos los INI contienen los mismos tres bloques de FPS (`20 FPS [Predeterminado]` / `30 FPS` / `60 FPS`) y el mismo conjunto de códigos de jugabilidad. Solo cambian las direcciones entre regiones; solo cambian los nombres de los trucos entre idiomas.
 
 ### Versiones de idioma
 
@@ -252,10 +262,13 @@ El parche cambia el timestep almacenado:
 
 - **Bloque 30 FPS:** timestep = `1/30 s` (`0x3D088889`) -> 2 vblanks -> 30 FPS
 - **Bloque 60 FPS:** timestep = `1/60 s` (`0x3C888889`) -> 1 vblank -> 60 FPS
+- **Bloque 20 FPS [Predeterminado]:** vuelve a escribir el timestep original de `0.05 s` (`0x3D4CCCCD`) y las instrucciones originales -> 3 vblanks -> 20 FPS
 
 Como la simulación avanza con el mismo timestep que controla la espera de vblank, `timestep x FPS` sigue siendo 1 y el juego conserva su velocidad original.
 
 Los bloques también alinean las constantes de datos auxiliares `0.05f` y `20.0f` usadas por otros subsistemas del motor (mismos valores: `1/30` / `1/60`, y `30.0f` / `60.0f`). Las constantes de la versión USA se mapearon al conjunto de la EUR mediante coincidencia exacta de los bytes de contexto que las rodean, de modo que ambas regiones parchean las mismas constantes lógicas.
+
+**Sobre el bloque de 20 FPS:** en PPSSPP, desactivar un truco **no** deshace los valores que ya escribió en memoria. Si usaste 30 FPS o 60 FPS y quieres volver a los 20 FPS nativos, activa `20 FPS [Predeterminado]`: vuelve a escribir las constantes de datos originales y las instrucciones originales exactas en cada dirección parcheada. No lo actives junto con el bloque de 30 FPS ni el de 60 FPS.
 
 ### Códigos de jugabilidad
 
@@ -296,43 +309,49 @@ El bloque `Matar de un Golpe [Desactivar]` vuelve a escribir las palabras origin
 
 #### EUR — `UCES01564.ini` (setters del timestep)
 
-| Dirección CW | Valor 30 FPS | Valor 60 FPS |
-|---|---|---|
-| `0x20027B20` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027B24` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027B28` | `0x34848889` | `0x34848889` |
-| `0x20027B34` | `0x34848889` | `0x34848889` |
-| `0x20027B70` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027B74` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027B78` | `0x34848889` | `0x34848889` |
-| `0x20027B84` | `0x34848889` | `0x34848889` |
-| `0x20027BC0` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027BC4` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027BC8` | `0x34848889` | `0x34848889` |
-| `0x20027BD4` | `0x34848889` | `0x34848889` |
+| Dirección CW | 20 FPS (predeterminado) | Valor 30 FPS | Valor 60 FPS |
+|---|---|---|---|
+| `0x20027B20` | `0x3C043D08` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027B24` | `0x3C043D23` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027B28` | `0x3484D70A` | `0x34848889` | `0x34848889` |
+| `0x20027B34` | `0x34848889` | `0x34848889` | `0x34848889` |
+| `0x20027B70` | `0x3C043C88` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027B74` | `0x3C043CA3` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027B78` | `0x3484D70A` | `0x34848889` | `0x34848889` |
+| `0x20027B84` | `0x34848889` | `0x34848889` | `0x34848889` |
+| `0x20027BC0` | `0x3C043D4C` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027BC4` | `0x3C043D75` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027BC8` | `0x3484C28F` | `0x34848889` | `0x34848889` |
+| `0x20027BD4` | `0x3484CCCD` | `0x34848889` | `0x34848889` |
+
+La columna `20 FPS (predeterminado)` contiene las instrucciones originales exactas leídas del EBOOT.BIN de EUR.
 
 #### USA — `NPUG98775.ini` (setters del timestep)
 
-| Dirección CW | Valor 30 FPS | Valor 60 FPS |
-|---|---|---|
-| `0x20027EC8` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027ECC` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027ED0` | `0x34848889` | `0x34848889` |
-| `0x20027EDC` | `0x34848889` | `0x34848889` |
-| `0x20027F18` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027F1C` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027F20` | `0x34848889` | `0x34848889` |
-| `0x20027F2C` | `0x34848889` | `0x34848889` |
-| `0x20027F68` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027F6C` | `0x3C043D08` | `0x3C043C88` |
-| `0x20027F70` | `0x34848889` | `0x34848889` |
-| `0x20027F7C` | `0x34848889` | `0x34848889` |
+| Dirección CW | 20 FPS (predeterminado) | Valor 30 FPS | Valor 60 FPS |
+|---|---|---|---|
+| `0x20027EC8` | `0x3C043D08` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027ECC` | `0x3C043D23` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027ED0` | `0x3484D70A` | `0x34848889` | `0x34848889` |
+| `0x20027EDC` | `0x34848889` | `0x34848889` | `0x34848889` |
+| `0x20027F18` | `0x3C043C88` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027F1C` | `0x3C043CA3` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027F20` | `0x3484D70A` | `0x34848889` | `0x34848889` |
+| `0x20027F2C` | `0x34848889` | `0x34848889` | `0x34848889` |
+| `0x20027F68` | `0x3C043D4C` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027F6C` | `0x3C043D75` | `0x3C043D08` | `0x3C043C88` |
+| `0x20027F70` | `0x3484C28F` | `0x34848889` | `0x34848889` |
+| `0x20027F7C` | `0x3484CCCD` | `0x34848889` | `0x34848889` |
+
+La columna `20 FPS (predeterminado)` contiene las instrucciones originales exactas leídas del EBOOT.BIN de USA.
 
 Como referencia, los valores de código inyectados son instrucciones MIPS que materializan el nuevo timestep:
 
 - `0x3C043D08` = `lui $a0, 0x3D08`
 - `0x3C043C88` = `lui $a0, 0x3C88`
 - `0x34848889` = `ori $a0, $a0, 0x8889`
+
+El bloque `20 FPS [Predeterminado]` vuelve a escribir las palabras originales exactas (`0x3C043D08`, `0x3C043D23`, `0x3484D70A`, `0x34848889`, `0x3C043C88`, `0x3C043CA3`, `0x3484D70A`, `0x34848889`, `0x3C043D4C`, `0x3C043D75`, `0x3484C28F`, `0x3484CCCD`) más las constantes de datos originales `0x3D4CCCCD` (`0.05f`) y `0x41A00000` (`20.0f`).
 
 ### Cómo se hizo
 
@@ -356,7 +375,7 @@ Como referencia, los valores de código inyectados son instrucciones MIPS que ma
    | USA | `0x23F00` | `1/60` | `0.02` |
    | USA | `0x23F50` | `0.05` | `0.06` |
 
-6. Se generaron escrituras CWCheat para ambas ramas de los tres setters, de modo que el timestep sea el valor objetivo sin importar qué setter o rama use el juego. Cada palabra de instrucción original fue verificada contra el ELF antes de generar el parche.
+6. Se generaron escrituras CWCheat para ambas ramas de los tres setters, de modo que el timestep sea el valor objetivo sin importar qué setter o rama use el juego. Cada palabra de instrucción original fue verificada contra el ELF antes de generar el parche, y esas palabras originales verificadas se reutilizaron para construir el bloque de restauración `20 FPS [Predeterminado]` (junto con las constantes de datos originales `0.05f` / `20.0f`).
 7. Se alinearon las constantes de datos auxiliares `0.05f` y `20.0f` usadas por otros subsistemas del motor con la nueva tasa de frames. Las constantes de la versión USA se mapearon al conjunto de la EUR mediante coincidencia exacta de los bytes de contexto que las rodean, de modo que ambas regiones parchean las mismas constantes lógicas.
 8. Para los extras de jugabilidad se tomó como referencia el conjunto EUR de **CWCheat Database Plus**. Cada sitio EUR se re-verificó contra el ELF EUR (la palabra de instrucción original coincide en todas las direcciones) y luego cada sitio se localizó en el ELF USA buscando la **ventana de instrucciones de contexto byte a byte**, sin aplicar un offset fijo. En ambos ELF existen dos rutinas de limitación idénticas; la copia correcta de USA se eligió por la ventana idéntica más larga (27 palabras antes / 19 después) y por conservar la distancia única de `0x2DC` hasta la rutina de Tickets al Máximo. Cada palabra original del conjunto USA se verificó contra `NPUG98775_EBOOT.BIN` antes de escribir el INI.
 9. Los códigos finales se dividieron en versiones de etiquetas en inglés y español, siguiendo la organización de los otros packs de trucos de esta cuenta.
@@ -385,11 +404,12 @@ Phineas_Ferb_Cheats_Pack/
    - EUR, etiquetas en español: `PF_Spanish/UCES01564.ini`
    - USA, etiquetas en inglés: `PF_English/NPUG98775.ini`
    - USA, etiquetas en español: `PF_Spanish/NPUG98775.ini`
-5. Inicia el juego, pausa la partida, abre el menú **Trucos** y activa **solamente** `30 FPS` **o** `60 FPS`, luego activa los códigos de jugabilidad que quieras.
+5. Inicia el juego, pausa la partida, abre el menú **Trucos** y activa **uno** de los bloques de FPS: `20 FPS [Predeterminado]`, `30 FPS` o `60 FPS` (solo uno a la vez), luego activa los códigos de jugabilidad que quieras.
 
 ### Notas importantes
 
-- **Activa solo un bloque de FPS a la vez.** Activar ambos produce un ritmo de frames incorrecto.
+- **Activa solo un bloque de FPS a la vez.** Activar más de uno produce un ritmo de frames incorrecto. `20 FPS [Predeterminado]` no es un relleno neutro: vuelve a escribir los valores originales, así que úsalo solo al volver a la velocidad nativa.
+- **Desactivar un truco no lo deshace.** PPSSPP solo deja de aplicar el código; los valores ya escritos permanecen en memoria. Para volver a 20 FPS después de usar 30/60 FPS, activa `20 FPS [Predeterminado]`, no basta con desactivar el otro bloque.
 - **No** actives `Matar de un Golpe [Desactivar en Nivel de Abejas]` y `Matar de un Golpe [Desactivar]` a la vez. Usa el bloque de desactivar solo para restaurar el daño normal después de desactivar el código de matar.
 - En el nivel de las abejas, mantén el código de matar desactivado hasta que el panal haya matado al primer enemigo.
 - Como los INI en inglés y español comparten el mismo nombre de archivo por región, mantén solo **uno** de ellos en la carpeta `Cheats` a la vez (se sobrescriben entre sí).
@@ -419,6 +439,10 @@ Este pack contiene únicamente códigos de trucos y documentación. No incluye c
 ---
 
 ## Changelog
+
+**v1.3 — December 2026**
+- Added a `20 FPS [Default]` / `20 FPS [Predeterminado]` block to all four INIs. It writes the original timestep instructions and the original `0.05f` / `20.0f` data constants, so the user can return to the native 20 FPS after using 30/60 FPS (disabling a PPSSPP cheat does not restore patched memory).
+- Documented the restore block in both README languages, including its exact values and usage notes.
 
 **v1.2 — December 2026**
 - Added gameplay extras to both regions: 1 Hit Kill (+ de-activate), Invulnerable, Jump In Mid-Air, Max Tickets, Unlimited Ammo, Max Component and Play With Zero Coins.
